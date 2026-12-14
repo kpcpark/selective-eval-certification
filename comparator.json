@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "SelectiveEval.mainTheorem1Spec",
+    "SelectiveEval.mainTheorem2Spec",
+    "SelectiveEval.mainTheorem3Spec",
+    "SelectiveEval.mainTheorem4Spec",
+    "SelectiveEval.selectiveEvalMaster",
+    "SelectiveEval.selectiveEval_universal_summary"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
