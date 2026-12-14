@@ -1,0 +1,148 @@
+cff-version: 1.2.0
+message: "If you use this Lean 4 formalization, proof-free specification, exact Python verifier, or manuscript, please cite it using these metadata."
+type: software
+title: "Certifiable Black-Box Selective Evaluation: Closing the Evaluator-Mismatch Interactive Gap, Robust Feasibility Polytopes, and Even-Odd Self-Correction Phase Transitions"
+version: "1.0.0"
+date-released: "2026-12-15"
+authors:
+  - family-names: "Lee"
+    given-names: "Yoon-Jong"
+    affiliation: "Independent Researcher"
+    email: "kpclee22@gmail.com"
+    orcid: "https://orcid.org/0009-0003-8085-8815"
+license: MIT
+doi: "10.5281/zenodo.25205776"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25205776"
+    description: "Zenodo archival Version DOI (v1.0.0)"
+  - type: doi
+    value: "10.5281/zenodo.25205775"
+    description: "Zenodo Concept DOI (always resolves to latest version)"
+repository-code: "https://github.com/kpcpark/selective-eval-certification"
+url: "https://doi.org/10.5281/zenodo.25205775"
+keywords:
+  - selective evaluation
+  - abstention budgets
+  - interactive proofs of proximity
+  - evaluator mismatch
+  - robust risk control
+  - Farkas duality
+  - test-set contamination
+  - self-correction
+  - Boolean Fourier analysis
+  - formal verification
+  - Lean 4
+  - Mathlib4
+references:
+  - type: conference-paper
+    title: "Toward a theory of Evaluability"
+    authors:
+      - family-names: "Talwar"
+        given-names: "Kunal"
+    collection-title: "Advances in Neural Information Processing Systems (NeurIPS)"
+    year: 2026
+    doi: "10.48550/arXiv.2611.10996"
+    identifiers:
+      - type: other
+        value: "arXiv:2611.10996v1"
+    url: "https://arxiv.org/abs/2611.10996"
+  - type: article
+    title: "Interactive Proofs of Proximity for Model Evaluation"
+    authors:
+      - family-names: "Couteau"
+        given-names: "Geoffroy"
+      - family-names: "Melissaris"
+        given-names: "Nikolas"
+      - family-names: "Paris"
+        given-names: "Tamara"
+    year: 2026
+    doi: "10.48550/arXiv.2609.32007"
+    identifiers:
+      - type: other
+        value: "arXiv:2609.32007v2"
+    url: "https://arxiv.org/abs/2609.32007"
+  - type: article
+    title: "When Can Risk Control Certify LLM Outputs? Feasibility under Abstention Budgets"
+    authors:
+      - family-names: "Kotte"
+        given-names: "Varun"
+    year: 2026
+    doi: "10.48550/arXiv.2606.29054"
+    identifiers:
+      - type: other
+        value: "arXiv:2606.29054v3"
+    url: "https://arxiv.org/abs/2606.29054"
+  - type: article
+    title: "Probability inequalities for sums of bounded random variables"
+    authors:
+      - family-names: "Hoeffding"
+        given-names: "Wassily"
+    journal: "Journal of the American Statistical Association"
+    volume: 58
+    issue: 301
+    start: 13
+    end: 30
+    year: 1963
+    doi: "10.1080/01621459.1963.10500830"
+  - type: article
+    title: "Optimization of conditional value-at-risk"
+    authors:
+      - family-names: "Rockafellar"
+        given-names: "R. Tyrrell"
+      - family-names: "Uryasev"
+        given-names: "Stanislav"
+    journal: "Journal of Risk"
+    volume: 2
+    issue: 3
+    start: 21
+    end: 41
+    year: 2000
+    doi: "10.21314/JOR.2000.038"
+  - type: article
+    title: "On optimum recognition error and reject tradeoff"
+    authors:
+      - family-names: "Chow"
+        given-names: "C. K."
+    journal: "IEEE Transactions on Information Theory"
+    volume: 16
+    issue: 1
+    start: 41
+    end: 46
+    year: 1970
+    doi: "10.1109/TIT.1970.1054406"
+  - type: article
+    title: "Self-testing/correcting with applications to numerical problems"
+    authors:
+      - family-names: "Blum"
+        given-names: "Manuel"
+      - family-names: "Luby"
+        given-names: "Michael"
+      - family-names: "Rubinfeld"
+        given-names: "Ronitt"
+    journal: "Journal of Computer and System Sciences"
+    volume: 47
+    issue: 3
+    start: 549
+    end: 595
+    year: 1993
+    doi: "10.1016/0022-0000(93)90044-W"
+  - type: conference-paper
+    title: "The Lean 4 Theorem Prover and Programming Language"
+    authors:
+      - family-names: "de Moura"
+        given-names: "Leonardo"
+      - family-names: "Ullrich"
+        given-names: "Sebastian"
+    collection-title: "Automated Deduction - CADE 28"
+    year: 2021
+    start: 625
+    end: 635
+  - type: conference-paper
+    title: "The Lean Mathematical Library"
+    authors:
+      - name: "The mathlib Community"
+    collection-title: "Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020)"
+    year: 2020
+    start: 367
+    end: 381

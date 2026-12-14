@@ -1,0 +1,123 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+project:
+  name: "selective-eval-certification"
+  description: "Standalone original theory and Lean 4.36.0 + Mathlib4 formalization of Certifiable Black-Box Selective Evaluation under Evaluator Mismatch and Test-Set Contamination, conservatively unifying and extending Talwar (NeurIPS 2026, arXiv:2611.10996v1), Couteau-Melissaris-Paris (arXiv:2609.32007v2, directly closing the explicit Appendix B.1 open range 2*kappa* < g <= 2*kappa), and Kotte (arXiv:2606.29054v3) via three free parameters (beta, rho, gamma): clamped verifier potential Psi_gamma achieving exact mean discrepancy kappa* = rho + (1 - 2*rho)*gamma and length-proportional balanced binary-tree descent with denominator 1 - 2*gamma, 3-regime selective interactive proof-of-proximity phase transition across beta in [0, 1) with matching self-contained finite-Pinsker sample lower bound; strict score-free binary-vs-continuous robust feasibility separation (B_bin < B_cont < B_naive) and no-(_)_+ answer-all split across the 3-class mismatch hierarchy M^set <= M^frac <= M^coupled, exact single-scalar coupled-oracle Lorenz-CVaR Farkas IFF, pure algebraic Fourier-Motzkin Strong Farkas duality for the K-bin independent-fractional robust LP, universal randomized dilution, and a universal 2-bin parametric family refuting monotone proxy-mean thresholding (A3 Prop. 5(c)) with headroom-equalized fractional dominance over all deterministic subsets; passive 1/(1 - beta) selective amenability tightening (extending A1 Thm. 9) with matching unseen-tail sensitivity, and self-contained Walsh-Fourier analysis on F_2^d establishing the sharp even-vs-odd query self-correction phase transition across beta = 1/2 (sharp T_3(A) >= (1 - beta)(1 - 2*beta)_+ attained on all codimension-m subspace complements, selective BLR tolerance (1 - 2*beta)/(4(1 - beta)), universal 2k-query blackout on H_1, universal 4th-moment additive energy E_4(A) > 0, 3-query affine coset recovery, and exact codim-1 vs. codim->=2 coset blindness); and five kernel-verified non-vacuity witnesses NV1-NV5."
+  authors: ["Yoon-Jong Lee"]
+  responsible_maintainers: ["Yoon-Jong Lee"]
+  license: "MIT"
+sources:
+  - title: "Certifiable Black-Box Selective Evaluation: Closing the Evaluator-Mismatch Interactive Gap, Robust Feasibility Polytopes, and Even-Odd Self-Correction Phase Transitions"
+    authors: ["Yoon-Jong Lee"]
+    id: "doi:10.5281/zenodo.25205776"
+    type: "original-proof"
+    relationship: "formalizes"
+    note: "Standalone original manuscript (paper/Main.tex) and Lean 4.36.0 + Mathlib4 formalization; archival Zenodo release v1.0.0 (Version DOI: 10.5281/zenodo.25205776; Concept DOI: 10.5281/zenodo.25205775; GitHub tag v1.0.0 at https://github.com/kpcpark/selective-eval-certification/releases/tag/v1.0.0). All headline theorem specifications are isolated in proof-free SelectiveEval/Statement.lean (819 lines, 48,945 bytes, 8 explicit public Mathlib-only imports, SHA-256 011a4eeff1a1c0468db7030eaf3bd9b3321ed98e0363e98a651caf2f3a2d7224) and proved verbatim in SelectiveEval/Master.lean."
+    license: "MIT"
+  - title: "Toward a theory of Evaluability"
+    authors: ["Kunal Talwar"]
+    id: "arXiv:2611.10996v1"
+    type: "conference-paper"
+    location: "NeurIPS 2026, Definition 3, Example 6, Definitions 4-6, Theorems 9-11, Corollary 1, and Section 8"
+    relationship: "background"
+    note: "Canonical Anchor A1 establishing passive evaluability-amenability equivalence (Thm. 9) and active unlabeled self-correction escape (Thm. 11, Cor. 1) under test-set contamination. Main Theorem 3 extends Thm. 9 to conditional selective risk with the exact 1/(1 - beta) tightening and establishes the sharp F_2^d even-vs-odd query self-correction phase transition across beta = 1/2."
+    author_endorsement: "not-contacted"
+  - title: "Interactive Proofs of Proximity for Model Evaluation"
+    authors: ["Geoffroy Couteau", "Nikolas Melissaris", "Tamara Paris"]
+    id: "arXiv:2609.32007v2"
+    type: "preprint"
+    location: "Definition 4.13, Lemmas 4.14-4.15, Theorem 4.16, Lemma A.1, Theorem A.2, Lemma B.1, Theorems B.2-B.3, Corollary B.6, and Appendix B.1 explicit open problem (p. 48)"
+    relationship: "other"
+    note: "Canonical Anchor A2 introducing doubly-sublinear interactive proofs of proximity under bounded (rho, gamma)-evaluator mismatch (beta = 0) and leaving open whether 2*kappa* < g <= 2*kappa admits a sublinear protocol (App. B.1, p. 48). Main Theorem 1 directly resolves this entire open range via the clamped potential Psi_gamma, closes the eta vs. eta* sample gap, and generalizes to 3-regime selective IPPs across beta in [0, 1)."
+    author_endorsement: "not-contacted"
+  - title: "When Can Risk Control Certify LLM Outputs? Feasibility under Abstention Budgets"
+    authors: ["Varun Kotte"]
+    id: "arXiv:2606.29054v3"
+    type: "preprint"
+    location: "Definition 1, Proposition 1, Corollary 2, Proposition 3, Proposition 5 (including Prop. 5(c)), Appendix A.5.1, and Proposition 7"
+    relationship: "other"
+    note: "Canonical Anchor A3 analyzing score-free and distribution-aware selective risk feasibility under abstention budgets at rho = gamma = 0. Main Theorem 2 introduces bounded (rho, gamma)-mismatch, proving strict binary-vs-continuous separation, coupled-oracle Lorenz-CVaR Farkas duality, algebraic Fourier-Motzkin K-bin robust LP duality, and a universal 2-bin parametric refutation of monotone proxy-mean thresholding (Prop. 5(c))."
+    author_endorsement: "not-contacted"
+related_formalizations:
+  - id: "doi:10.5281/zenodo.25069274"
+    relationship: "independent"
+    note: "Companion standalone Lean 4 formalization of fault-tolerant scalable oversight under imperfect judges, analyzing single-instance interactive oversight protocols independently of the population-level black-box selective evaluation bounds formalized here."
+  - id: "doi:10.5281/zenodo.25143843"
+    relationship: "independent"
+    note: "Companion standalone Lean 4 formalization of refresh-scheduled and chain-of-thought Transformer expressivity and verification bounds, complementing the black-box selective evaluation boundaries formalized here."
+classification:
+  arxiv: ["cs.CC", "cs.LG", "cs.AI"]
+  msc2020: ["68Q15", "68Q32", "68Q17", "90C05", "68W20"]
+status:
+  scope: "Complete proof of all four headline specifications and master theorems in SelectiveEval/Statement.lean (pinned Lean 4.36.0 + Mathlib4 v4.36.0 rev fc4f59e577feb1a4956671bc04ac18aaaf8cd842, 11 acyclic Lean 4.36 module-header declaration modules + thin root barrel, 0 sorry, 0 custom axioms, verified by scripts/check_axioms.lean, scripts/specification_checks.lean, and sequential lake env leanchecker -v)."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "SelectiveEval.mainTheorem1Spec"
+      file: "SelectiveEval/Master.lean"
+      specification: "SelectiveEval.MainTheorem1Spec (SelectiveEval/Statement.lean)"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "SelectiveEval.mainTheorem2Spec"
+      file: "SelectiveEval/Master.lean"
+      specification: "SelectiveEval.MainTheorem2Spec (SelectiveEval/Statement.lean)"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "SelectiveEval.mainTheorem3Spec"
+      file: "SelectiveEval/Master.lean"
+      specification: "SelectiveEval.MainTheorem3Spec (SelectiveEval/Statement.lean)"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "SelectiveEval.mainTheorem4Spec"
+      file: "SelectiveEval/Master.lean"
+      specification: "SelectiveEval.MainTheorem4Spec (SelectiveEval/Statement.lean)"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "SelectiveEval.selectiveEvalMaster"
+      file: "SelectiveEval/Master.lean"
+      specification: "Conjunction of MainTheorem1Spec through MainTheorem4Spec (SelectiveEval/Statement.lean)"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "SelectiveEval.selectiveEval_universal_summary"
+      file: "SelectiveEval/Master.lean"
+      specification: "Universal summary projecting clamped martingale bound, Fourier-Motzkin Strong Farkas, subspace-complement BLR density, and H_1 even-query blackout"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      framework: "Google Antigravity"
+      tool_setup: "Human-directed proof exploration, Lean 4.36.0 formalization, pure-stdlib Zero-Float Python verification, and manuscript drafting under human soundness and specification control."
+  notes: "The human author directed problem selection, model minimalism and canonical-anchor fidelity auditing of SelectiveEval/Statement.lean against rendered PDFs of arXiv:2611.10996v1, arXiv:2609.32007v2, and arXiv:2606.29054v3, prior-art attribution separating classical tools (Hoeffding, Bernstein, Chernoff, Pinsker, Farkas, Rockafellar-Uryasev CVaR, Chow/El-Yaniv-Wiener reject option, BLR/Kopparty-Saraf linearity testing, and F_2^d Walsh-Fourier analysis), and explicit preservation of scope and open boundaries."
+fidelity:
+  divergences: "SelectiveEval/Statement.lean conservatively unifies and extends A1/A2/A3 with three free parameters (beta, rho, gamma) over finite discrete probability spaces (FinitePMF). Transparent conventions and scope boundaries documented in REVIEW_GUIDE.md Section 5: (1) Main Theorem 1 preserves A2's Figure 6 protocol skeleton while replacing the unclipped analysis and parameters via the clamped potential Psi_gamma (closing 2*kappa* < g <= 2*kappa with zero added protocol overhead); (2) Main Theorem 2's universal 2-bin refutation of A3 Prop. 5(c) (twoBin_refutation) holds strictly under the independent-fractional mismatch class M^frac (equivalently atomless M^set), explicitly separated from M^set and M^coupled; (3) Main Theorem 3 proves universal 4th-moment additive energy E_4(A) > 0 for every nonempty A subset F_2^d and exact pointwise 3-query recovery on every affine coset A = x_0 + W, preserving worst-case non-coset 3-query recovery as Open Boundary #3; (4) preliminary exploratory rational LP/Farkas scripts were used solely for heuristic candidate-parameter discovery prior to exact verification and are not shipped as proof evidence."
+review:
+  status: "self-assessed"
+  reviewers: ["Yoon-Jong Lee"]
+  notes: "Self-assessed human specification review against A1/A2/A3 (REVIEW_GUIDE.md), automated fail-closed Tier 0/1a/1b/2/3 axiom, computability, and extended meta/IO/partial source checks (scripts/check_axioms.lean), machine-checked specification sanity checks (scripts/specification_checks.lean, zero IO), sequential lake env leanchecker -v replay across all 11 declaration modules, and pure-stdlib Zero-Float exact Python verification (verify/test_verify.py). Not externally peer-reviewed."
+alignment:
+  namespace: "SelectiveEval"
+  statement_file: "SelectiveEval/Statement.lean"
+  master_file: "SelectiveEval/Master.lean"
+  statements:
+    - source: "Main Theorem 1: Clamped potential Psi_gamma closing A2 App. B.1 open range 2*kappa* < g <= 2*kappa, length-proportional 1 - 2*gamma tree martingale, 3-regime selective IPP phase transition, and finite-Pinsker sample lower bound"
+      lean: "SelectiveEval.MainTheorem1Spec / SelectiveEval.mainTheorem1Spec"
+      module: "SelectiveEval/Master.lean"
+      status: "proved"
+    - source: "Main Theorem 2: Binary-vs-continuous score-free robust feasibility split, 3-class mismatch hierarchy & Lorenz-CVaR Farkas IFF, algebraic Fourier-Motzkin K-bin robust LP duality, universal dilution, and universal 2-bin refutation of A3 Prop. 5(c)"
+      lean: "SelectiveEval.MainTheorem2Spec / SelectiveEval.mainTheorem2Spec"
+      module: "SelectiveEval/Master.lean"
+      status: "proved"
+    - source: "Main Theorem 3: Passive 1/(1 - beta) contaminated selective amenability tightening (A1 Thm. 9) with matching unseen-tail sensitivity, and exact F_2^d even-vs-odd query self-correction phase transition across beta = 1/2"
+      lean: "SelectiveEval.MainTheorem3Spec / SelectiveEval.mainTheorem3Spec"
+      module: "SelectiveEval/Master.lean"
+      status: "proved"
+    - source: "Main Theorem 4 (NV1-NV5): Concrete kernel-verified extremal realizability and non-vacuity witnesses across all regimes, Farkas certificates, BLR sharpness, and 2x passive amplification"
+      lean: "SelectiveEval.MainTheorem4Spec / SelectiveEval.mainTheorem4Spec"
+      module: "SelectiveEval/Master.lean"
+      status: "proved"
+    - source: "Master conjunction and universal summary across all four headline specifications"
+      lean: "SelectiveEval.selectiveEvalMaster / SelectiveEval.selectiveEval_universal_summary"
+      module: "SelectiveEval/Master.lean"
+      status: "proved"
