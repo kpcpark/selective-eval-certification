@@ -11,7 +11,7 @@ sources:
     authors: ["Yoon-Jong Lee"]
     id: "doi:10.5281/zenodo.25205776"
     type: "original-proof"
-    relationship: "formalizes"
+    relationship: "other"
     note: "Standalone original manuscript (paper/Main.tex) and Lean 4.36.0 + Mathlib4 formalization; archival Zenodo release v1.0.0 (Version DOI: 10.5281/zenodo.25205776; Concept DOI: 10.5281/zenodo.25205775; GitHub tag v1.0.0 at https://github.com/kpcpark/selective-eval-certification/releases/tag/v1.0.0). All headline theorem specifications are isolated in proof-free SelectiveEval/Statement.lean (819 lines, 48,945 bytes, 8 explicit public Mathlib-only imports, SHA-256 011a4eeff1a1c0468db7030eaf3bd9b3321ed98e0363e98a651caf2f3a2d7224) and proved verbatim in SelectiveEval/Master.lean."
     license: "MIT"
   - title: "Toward a theory of Evaluability"
