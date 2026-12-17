@@ -82,7 +82,11 @@ def MismatchSet {X : Type} [Fintype X] (P : FinitePMF X) (ρ γ : ℝ)
   ∃ B : Finset X, P.setProb B ≤ ρ ∧ ∀ x, x ∉ B → |fP x - fV x| ≤ γ
 
 /-- Class 2: Independent-fractional $(\rho, \gamma)$-mismatch
-$\mathcal{M}^{\mathrm{frac}}_{\rho,\gamma}(P, f_V)$ (convex hull of randomized exceptional sets). -/
+$\mathcal{M}^{\mathrm{frac}}_{\rho,\gamma}(P, f_V)$: pointwise fractional exceptional weights
+$w : X \to [0, 1]$ bounding expected exceptional mass $\mathbb{E}_P[w] \le \rho$, where the
+fractional envelope bounds the averaged loss $f_P(x)$ at each input $x$ (strictly larger than
+the convex hull of subsets each individually satisfying $P(B) \le \rho$; note that
+`SelectiveEval/Statement.lean` is preserved byte-immutable for archival v1.0.0 SHA-256). -/
 def MismatchFrac {X : Type} [Fintype X] (P : FinitePMF X) (ρ γ : ℝ)
     (fP fV : X → ℝ) : Prop :=
   IsUnitValued fP ∧ IsUnitValued fV ∧
@@ -396,8 +400,10 @@ noncomputable def worstSelectiveRiskFrac {X : Type} [Fintype X] (P : FinitePMF X
     (fV φ : X → ℝ) (ρ γ : ℝ) : ℝ :=
   (P.expect (fun x => uPlus γ (fV x) * φ x) + worstExcessMass P fV φ ρ γ) / coverage P φ
 
-/-- Parametric 2-bin law on `Fin 3` refuting monotone proxy-mean thresholding (`A3 Prop. 5(c)`):
-bin `0` has `(1-p)` at loss `0` and `p` at loss `1` (mean `p`); bin `1` has constant loss `v2 > p`. -/
+/-- Parametric 2-bin law on `Fin 3` establishing a limit on extending Kotte's zero-mismatch
+monotone proxy-mean thresholding (`A3 Prop. 5(c)`) to strictly positive `MismatchFrac` mismatch
+($\rho > 0$) for bin-constant gates: bin `0` has `(1-p)` at loss `0` and `p` at loss `1` (mean `p`);
+bin `1` has constant loss `v2 > p`. -/
 noncomputable def twoBinProbFun (p : ℝ) : Fin 3 → ℝ
   | ⟨0, _⟩ => (1 - p) / 2
   | ⟨1, _⟩ => p / 2
@@ -458,9 +464,13 @@ def f2Vec3OfNat (k : ℕ) : F2Vec 3
 
 /-! ### 6. Headline Theorem Specifications (`MainTheorem1Spec`–`MainTheorem4Spec`) -/
 
-/-- **Main Theorem 1:** Clamped-potential banded dsIPP closing `A2 App. B.1`'s open range
-$2\kappa^\star < g \le 2\kappa$, complete 3-regime selective interactive phase transition
-across $\beta \in [0, 1)$, and matching finite-Pinsker selective sample lower bound. -/
+/-- **Main Theorem 1:** Clamped-potential banded dsIPP adapting A2 Fig. 6 to close
+$2\kappa^\star < g \le 2\kappa$ in the finite exact-real-message black-box model (bounding
+sample count, round count, and $q$-leaf score-query locality), 3-regime selective interactive
+phase transition separating strict ($g < \mathrm{diam}_{\mathrm{sel}}, \varepsilon_f < 1$;
+interior $g = \mathrm{diam}_{\mathrm{sel}}$ undecided and $\varepsilon_f = 1$ vacuous) from
+closed ($g \le \mathrm{diam}_{\mathrm{sel}}, \varepsilon_f \le 1$) impossibility, and
+fixed-confidence inverse-square-gap finite-Pinsker sample lower bound under interior conditions. -/
 def MainTheorem1Spec : Prop :=
   -- (1a-i) Pointwise clamped potential & exact κ★ mean discrepancy
   (∀ (p v γ : ℝ), 0 ≤ p → p ≤ 1 → 0 ≤ v → v ≤ 1 → 0 ≤ γ → γ < 1 / 2 →
@@ -531,10 +541,13 @@ def MainTheorem1Spec : Prop :=
     α0 * (1 - α0) * (1 - β - 2 * ρ) * (1 - 2 * γ) ^ 2 * (1 - 2 * δ) ^ 2 /
       (2 * (1 - β) ^ 2 * ηStarSel ^ 2) ≤ (s : ℝ))
 
-/-- **Main Theorem 2:** Exact score-free robust feasibility boundaries (binary-vs-continuous
-split & answer-all split), 3-class mismatch hierarchy & coupled-oracle Lorenz–CVaR Farkas
-duality, algebraic Fourier–Motzkin Strong Farkas for the $K$-bin robust LP, universal dilution,
-and universal 2-bin refutation of monotone proxy-mean thresholding (`A3 Prop. 5(c)`). -/
+/-- **Main Theorem 2:** Exact score-free robust feasibility boundaries (with explicit
+non-saturation/interior parameter conditions & answer-all split), 3-class mismatch hierarchy
+(expected-mass `MismatchFrac`) & coupled-oracle Lorenz–CVaR Farkas duality, algebraic
+Fourier–Motzkin Strong Farkas for the $K$-bin robust LP, positive-scaling algebraic homogeneity
+(randomized-gate dilution when scaled weights stay in $[0, 1]$), and universal 2-bin
+positive-mismatch ($\rho > 0$, $\mathcal{M}^{\mathrm{frac}}$) limit on extending Kotte's
+zero-mismatch `Prop. 5(c)` with fractional dominance over deterministic bin-constant gates. -/
 def MainTheorem2Spec : Prop :=
   -- (2a) Exact score-free boundaries across all 3 mismatch classes & binary-vs-continuous split
   (∀ α β ρ γ μV : ℝ,
@@ -582,7 +595,7 @@ def MainTheorem2Spec : Prop :=
   (∀ (X : Type) [Fintype X] (P : FinitePMF X) (u : X → ℝ) (ρ c₁ c₂ : ℝ),
     P.Valid → (∀ x, 0 ≤ u x) → 0 ≤ ρ → 0 < c₁ → c₁ ≤ c₂ → c₂ ≤ 1 →
     lorenzTailVal P u (posPart (c₁ - ρ)) / c₁ ≤ lorenzTailVal P u (posPart (c₂ - ρ)) / c₂) ∧
-  -- (2c) Algebraic Fourier–Motzkin Strong Farkas, K-bin LP IFF, dilution & universal 2-bin refutation
+  -- (2c) Algebraic Fourier–Motzkin Strong Farkas, K-bin LP IFF, scaling homogeneity & 2-bin reversal
   (∀ (m n : ℕ) (A : Fin m → Fin n → ℝ) (b : Fin m → ℝ),
     ¬ LinearSysFeasible A b ↔ FarkasRefuted A b) ∧
   (∀ (X : Type) [Fintype X] (K : ℕ) (P : FinitePMF X) (fV : X → ℝ) (bin : X → Fin K)
@@ -616,9 +629,11 @@ def MainTheorem2Spec : Prop :=
       rHE = ((1 - v2) * p + v2 + 2 * ρ * (1 - v2)) / (2 - v2) ∧
       rHE < r01 ∧ r01 < r10 ∧ rHE < r11)
 
-/-- **Main Theorem 3:** Contaminated selective evaluability — passive $\frac{1}{1-\beta}$
-amenability tightening (`A1 Thm. 9`) with matching sensitivity, and the exact Fourier-analytic
-even-vs-odd query self-correction phase transition on $\mathbb{F}_2^d$ across $\beta = 1/2$. -/
+/-- **Main Theorem 3:** Contaminated selective evaluability — passive selective amenability
+tightening (`A1 Thm. 9`) with exact unseen-tail sensitivity $\min(1, t/(1-\beta))$ (linear
+$1/(1-\beta)$ up to $t \le 1-\beta$), and the $\mathbb{F}_2^d$ even-vs-odd query self-correction
+phase transition across $\beta = 1/2$ separating global $E_4(A) > 0$ from pointwise affine-coset
+3-query recovery, with offset-$H_1$ codim-1 calculation vs. universal codim-$\ge 2$ coset blindness. -/
 def MainTheorem3Spec : Prop :=
   -- (3a) Passive contaminated selective amenability tightening & matching unseen-tail sensitivity
   (∀ (X : Type) [Fintype X] [DecidableEq X] (D : FinitePMF X) (c : X → Bool)
@@ -652,7 +667,7 @@ def MainTheorem3Spec : Prop :=
   (∀ d m : ℕ, 1 ≤ m → m ≤ d →
     blrTripleDensity (subspaceComplement d m) =
       (1 - 1 / (2 ^ m : ℝ)) * (1 - 2 / (2 ^ m : ℝ))) ∧
-  -- (3c) Even-query blackout on H_1, universal E_4(A), 3-query affine recovery & exact coset blindness
+  -- (3c) Even-query blackout on H_1, global E_4(A) vs. pointwise affine-coset 3-query recovery, offset-H_1 & codim->=2 blindness
   (∀ (d k : ℕ) (hd : 1 ≤ d), 1 ≤ k →
     ∀ x ∈ affineHyperplane1 d hd, ∀ ys : Fin (2 * k) → F2Vec d,
       (∀ i, ys i ∈ affineHyperplane1 d hd) → (∑ i : Fin (2 * k), ys i) ≠ x) ∧
@@ -761,22 +776,25 @@ def MainTheorem4Spec : Prop :=
 
 /-! ### 7. Target Headline Theorems (`comparator.json` `theorem_names`) -/
 
-/-- **Main Theorem 1:** Clamped-potential banded dsIPP closing `A2 App. B.1`'s open range
-`2κ★ < g ≤ 2κ`, seamless 3-regime selective interactive phase transition, and matching
-finite-Pinsker selective sample lower bound. -/
+/-- **Main Theorem 1:** Clamped-potential banded dsIPP adapting A2 Fig. 6 to close
+`2κ★ < g ≤ 2κ` in the finite exact-real-message model, 3-regime selective interactive phase
+transition (strict vs. closed boundaries separated), and fixed-confidence inverse-square-gap
+finite-Pinsker selective sample lower bound under interior conditions. -/
 theorem mainTheorem1Spec : MainTheorem1Spec := by
   sorry
 
-/-- **Main Theorem 2:** Exact binary-vs-continuous score-free robust feasibility split,
-3-class mismatch hierarchy & Lorenz–CVaR Farkas duality, algebraic Fourier–Motzkin
-Strong Farkas `K`-bin LP equivalence, dilution law, and universal 2-bin refutation of
-monotone proxy-mean thresholding (`A3 Prop. 5(c)`). -/
+/-- **Main Theorem 2:** Exact score-free robust feasibility split (under explicit non-saturation
+and interior parameter conditions), 3-class mismatch hierarchy (expected-mass `MismatchFrac`) &
+Lorenz–CVaR Farkas duality, algebraic Fourier–Motzkin Strong Farkas `K`-bin LP equivalence,
+positive-scaling algebraic homogeneity, and 2-bin positive-mismatch (`ρ > 0`, `M^frac`) limit on
+extending Kotte's zero-mismatch `Prop. 5(c)` with bin-constant fractional dominance. -/
 theorem mainTheorem2Spec : MainTheorem2Spec := by
   sorry
 
-/-- **Main Theorem 3:** Passive `1 / (1 - β)` contaminated selective amenability tightening
-(`A1 Thm. 9`) and the exact Fourier-analytic even-vs-odd query self-correction phase
-transition on `F_2^d` across `β = 1 / 2`. -/
+/-- **Main Theorem 3:** Passive contaminated selective amenability tightening (`A1 Thm. 9`) with
+exact `min(1, t / (1 - β))` unseen-tail sensitivity and the `F_2^d` even-vs-odd query phase
+transition across `β = 1 / 2` (global `E_4(A)` vs. pointwise affine-coset 3-query recovery,
+offset-`H_1` codim-1 calculation vs. universal codim-`≥ 2` affine-coset blindness). -/
 theorem mainTheorem3Spec : MainTheorem3Spec := by
   sorry
 
