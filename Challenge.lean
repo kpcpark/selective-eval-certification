@@ -85,8 +85,7 @@ def MismatchSet {X : Type} [Fintype X] (P : FinitePMF X) (ρ γ : ℝ)
 $\mathcal{M}^{\mathrm{frac}}_{\rho,\gamma}(P, f_V)$: pointwise fractional exceptional weights
 $w : X \to [0, 1]$ bounding expected exceptional mass $\mathbb{E}_P[w] \le \rho$, where the
 fractional envelope bounds the averaged loss $f_P(x)$ at each input $x$ (strictly larger than
-the convex hull of subsets each individually satisfying $P(B) \le \rho$; note that
-`SelectiveEval/Statement.lean` is preserved byte-immutable for archival v1.0.0 SHA-256). -/
+the convex hull of subsets each individually satisfying $P(B) \le \rho$). -/
 def MismatchFrac {X : Type} [Fintype X] (P : FinitePMF X) (ρ γ : ℝ)
     (fP fV : X → ℝ) : Prop :=
   IsUnitValued fP ∧ IsUnitValued fV ∧
@@ -340,7 +339,7 @@ noncomputable def clampedAcceptThresh (ρ γ ηStar : ℝ) : ℝ :=
 /-! ### 4. Robust Feasibility Boundaries, Lorenz–CVaR Duality & $K$-Bin Farkas Polytope -/
 
 /-- Score-free robust boundaries ($B_{\mathrm{cont}}, B_{\mathrm{naive}}, B_{\mathrm{bin}}$)
-and exact no-`(_)_+` answer-all certification thresholds. -/
+and exact no-`(_)_+` discrete-subset (`MismatchSet`) answer-all certification thresholds. -/
 def robustBudgetCont (α β ρ γ : ℝ) : ℝ :=
   min 1 (α * (1 - β) + β + ρ + posPart (1 - β - ρ) * γ)
 def robustBudgetNaive (α β ρ γ : ℝ) : ℝ :=
@@ -371,7 +370,10 @@ def FarkasRefuted {m n : ℕ} (A : Fin m → Fin n → ℝ) (b : Fin m → ℝ) 
     (∀ j : Fin n, (∑ i : Fin m, y i * A i j) = 0) ∧
     (∑ i : Fin m, y i * b i) < 0
 
-/-- Score-measurable $K$-bin robust $\alpha$-validity against all $f_P \in \mathcal{M}^{\mathrm{frac}}_{\rho,\gamma}$. -/
+/-- Partition-measurable (`bin`-constant) $K$-bin robust $\alpha$-validity against all
+$f_P \in \mathcal{M}^{\mathrm{frac}}_{\rho,\gamma}$ for an arbitrary supplied partition
+`bin : X → Fin K` (score-only certification additionally requires `bin` to assign equal
+proxy scores `fV x = fV y` to the same bin label). -/
 def KBinRobustAlphaValid {X : Type} [Fintype X] {K : ℕ} (P : FinitePMF X)
     (fV : X → ℝ) (bin : X → Fin K) (α β ρ γ : ℝ) (φBin : Fin K → ℝ) : Prop :=
   IsValidGate P β (fun x => φBin (bin x)) ∧
@@ -466,11 +468,13 @@ def f2Vec3OfNat (k : ℕ) : F2Vec 3
 
 /-- **Main Theorem 1:** Clamped-potential banded dsIPP adapting A2 Fig. 6 to close
 $2\kappa^\star < g \le 2\kappa$ in the finite exact-real-message black-box model (bounding
-sample count, round count, and $q$-leaf score-query locality), 3-regime selective interactive
-phase transition separating strict ($g < \mathrm{diam}_{\mathrm{sel}}, \varepsilon_f < 1$;
-interior $g = \mathrm{diam}_{\mathrm{sel}}$ undecided and $\varepsilon_f = 1$ vacuous) from
-closed ($g \le \mathrm{diam}_{\mathrm{sel}}, \varepsilon_f \le 1$) impossibility, and
-fixed-confidence inverse-square-gap finite-Pinsker sample lower bound under interior conditions. -/
+retained-emission count $m_{\mathrm{eff}}$, raw-draw count $M$ scaling as $1/(1-\beta)$, round
+count, and $q$-leaf score-query locality), 3-regime selective interactive boundaries separating
+strict ($g < \mathrm{diam}_{\mathrm{sel}}, \varepsilon_f < 1$; interior $g = \mathrm{diam}_{\mathrm{sel}}$
+undecided and $\varepsilon_f = 1$ vacuous) from closed ($g \le \mathrm{diam}_{\mathrm{sel}}, \varepsilon_f \le 1$)
+impossibility, and finite-Pinsker sample lower bound with explicit coefficient
+$\propto (1 - 2\rho/(1-\beta))(1 - 2\gamma)^2(1 - 2\delta)^2 / ((1-\beta)(\eta^\star_{\mathrm{sel}})^2)$
+under interior conditions. -/
 def MainTheorem1Spec : Prop :=
   -- (1a-i) Pointwise clamped potential & exact κ★ mean discrepancy
   (∀ (p v γ : ℝ), 0 ≤ p → p ≤ 1 → 0 ≤ v → v ≤ 1 → 0 ≤ γ → γ < 1 / 2 →
@@ -541,13 +545,14 @@ def MainTheorem1Spec : Prop :=
     α0 * (1 - α0) * (1 - β - 2 * ρ) * (1 - 2 * γ) ^ 2 * (1 - 2 * δ) ^ 2 /
       (2 * (1 - β) ^ 2 * ηStarSel ^ 2) ≤ (s : ℝ))
 
-/-- **Main Theorem 2:** Exact score-free robust feasibility boundaries (with explicit
-non-saturation/interior parameter conditions & answer-all split), 3-class mismatch hierarchy
-(expected-mass `MismatchFrac`) & coupled-oracle Lorenz–CVaR Farkas duality, algebraic
-Fourier–Motzkin Strong Farkas for the $K$-bin robust LP, positive-scaling algebraic homogeneity
-(randomized-gate dilution when scaled weights stay in $[0, 1]$), and universal 2-bin
-positive-mismatch ($\rho > 0$, $\mathcal{M}^{\mathrm{frac}}$) limit on extending Kotte's
-zero-mismatch `Prop. 5(c)` with fractional dominance over deterministic bin-constant gates. -/
+/-- **Main Theorem 2:** Existential score-free robust feasibility boundaries across all 3
+mismatch classes (with explicit strict-separation conditions and capped `min(1, ·)` formulas)
+and discrete-subset (`MismatchSet`) answer-all certification thresholds; 3-class mismatch
+hierarchy (expected-mass `MismatchFrac`) & coupled-oracle Lorenz–CVaR Farkas duality; algebraic
+Fourier–Motzkin Strong Farkas for the partition-measurable $K$-bin robust LP; positive-scaling
+algebraic homogeneity (randomized-gate dilution when scaled weights stay in $[0, 1]$); and
+universal 2-bin positive-mismatch ($\rho > 0$, $\mathcal{M}^{\mathrm{frac}}$) limit on extending
+Kotte's zero-mismatch `Prop. 5(c)` with fractional dominance over deterministic bin-constant gates. -/
 def MainTheorem2Spec : Prop :=
   -- (2a) Exact score-free boundaries across all 3 mismatch classes & binary-vs-continuous split
   (∀ α β ρ γ μV : ℝ,
@@ -631,9 +636,10 @@ def MainTheorem2Spec : Prop :=
 
 /-- **Main Theorem 3:** Contaminated selective evaluability — passive selective amenability
 tightening (`A1 Thm. 9`) with exact unseen-tail sensitivity $\min(1, t/(1-\beta))$ (linear
-$1/(1-\beta)$ up to $t \le 1-\beta$), and the $\mathbb{F}_2^d$ even-vs-odd query self-correction
-phase transition across $\beta = 1/2$ separating global $E_4(A) > 0$ from pointwise affine-coset
-3-query recovery, with offset-$H_1$ codim-1 calculation vs. universal codim-$\ge 2$ coset blindness. -/
+$1/(1-\beta)$ up to $t \le 1-\beta$), uniform 2-query BLR guarantee on $\mathbb{F}_2^d$ for
+$\beta < 1/2$ versus the offset-hyperplane $H_1$ even-parity-sum obstruction at $\beta = 1/2$,
+global $E_4(A) > 0$ separated from pointwise affine-coset 3-query recovery, and offset-$H_1$
+codim-1 calculation vs. universal codim-$\ge 2$ affine-coset blindness. -/
 def MainTheorem3Spec : Prop :=
   -- (3a) Passive contaminated selective amenability tightening & matching unseen-tail sensitivity
   (∀ (X : Type) [Fintype X] [DecidableEq X] (D : FinitePMF X) (c : X → Bool)
@@ -699,7 +705,11 @@ def MainTheorem3Spec : Prop :=
       (∀ a, ∃ x : F2Vec d, f2Dot a x ≠ f2Dot (a + v) x))
 
 /-- **Main Theorem 4 (`NV1`–`NV5`):** Concrete rational and finite-field kernel witnesses
-verifying non-vacuity and sharpness across every regime, boundary, and phase transition. -/
+for Regime 1 clamped interior & Pinsker bound (`NV1`), blackout diameter `1` strict
+impossibility & Regime 2 clamped interior (`NV2`), strict binary-vs-continuous separation,
+2-bin reversal/bin-constant fractional dominance & Farkas infeasibility (`NV3`),
+subspace-complement `T_3` sharpness, exact BLR equality, `H_1` even-sum blackout / `E_4`
+& codim-2 blindness (`NV4`), and passive `2×` unseen-tail amplification (`NV5`). -/
 def MainTheorem4Spec : Prop :=
   -- NV1: Concrete A2 open-range witness (ρ = 1/5, γ = 1/4, g = 3/4), Regime 1 IPP & Pinsker LB
   (2 * kappaStar (1 / 5) (1 / 4) = 7 / 10 ∧
@@ -777,29 +787,33 @@ def MainTheorem4Spec : Prop :=
 /-! ### 7. Target Headline Theorems (`comparator.json` `theorem_names`) -/
 
 /-- **Main Theorem 1:** Clamped-potential banded dsIPP adapting A2 Fig. 6 to close
-`2κ★ < g ≤ 2κ` in the finite exact-real-message model, 3-regime selective interactive phase
-transition (strict vs. closed boundaries separated), and fixed-confidence inverse-square-gap
-finite-Pinsker selective sample lower bound under interior conditions. -/
+`2κ★ < g ≤ 2κ` in the finite exact-real-message model (retained-emission count `m_eff`,
+raw-draw count `M` scaling as `1/(1-β)`, round count, `q`-leaf locality), 3-regime selective
+boundaries (strict vs. closed separated), and finite-Pinsker sample lower bound with explicit
+`(1 - 2ρ/(1-β))(1 - 2γ)^2(1 - 2δ)^2` prefactor under interior conditions. -/
 theorem mainTheorem1Spec : MainTheorem1Spec := by
   sorry
 
-/-- **Main Theorem 2:** Exact score-free robust feasibility split (under explicit non-saturation
-and interior parameter conditions), 3-class mismatch hierarchy (expected-mass `MismatchFrac`) &
-Lorenz–CVaR Farkas duality, algebraic Fourier–Motzkin Strong Farkas `K`-bin LP equivalence,
-positive-scaling algebraic homogeneity, and 2-bin positive-mismatch (`ρ > 0`, `M^frac`) limit on
-extending Kotte's zero-mismatch `Prop. 5(c)` with bin-constant fractional dominance. -/
+/-- **Main Theorem 2:** Existential score-free robust feasibility boundaries across all 3 classes
+(explicit strict-separation conditions & capped `min(1, ·)` formulas) and `MismatchSet`
+answer-all thresholds; 3-class hierarchy (expected-mass `MismatchFrac`) & Lorenz–CVaR Farkas
+duality; algebraic Fourier–Motzkin Strong Farkas for partition-measurable `K`-bin LPs;
+positive-scaling algebraic homogeneity; and 2-bin positive-mismatch (`ρ > 0`, `M^frac`) limit
+on extending Kotte's zero-mismatch `Prop. 5(c)` with bin-constant fractional dominance. -/
 theorem mainTheorem2Spec : MainTheorem2Spec := by
   sorry
 
 /-- **Main Theorem 3:** Passive contaminated selective amenability tightening (`A1 Thm. 9`) with
-exact `min(1, t / (1 - β))` unseen-tail sensitivity and the `F_2^d` even-vs-odd query phase
-transition across `β = 1 / 2` (global `E_4(A)` vs. pointwise affine-coset 3-query recovery,
-offset-`H_1` codim-1 calculation vs. universal codim-`≥ 2` affine-coset blindness). -/
+exact `min(1, t / (1 - β))` unseen-tail sensitivity, uniform 2-query BLR guarantee on `F_2^d`
+for `β < 1 / 2` vs. offset-hyperplane `H_1` even-parity-sum obstruction at `β = 1 / 2`,
+global `E_4(A)` vs. pointwise affine-coset 3-query recovery, and offset-`H_1` codim-1
+calculation vs. universal codim-`≥ 2` affine-coset blindness. -/
 theorem mainTheorem3Spec : MainTheorem3Spec := by
   sorry
 
-/-- **Main Theorem 4 (`NV1`–`NV5`):** Constructive extremal realizability and non-vacuity
-kernel witness suite across every regime, boundary, and phase transition. -/
+/-- **Main Theorem 4 (`NV1`–`NV5`):** Concrete kernel witnesses for Regime 1/2 clamped interiors,
+Pinsker bound, blackout strict impossibility, binary-vs-continuous separation, 2-bin reversal
+& Farkas infeasibility, `F_2^d` BLR/`H_1`/codim-2 witnesses, and passive `2×` amplification. -/
 theorem mainTheorem4Spec : MainTheorem4Spec := by
   sorry
 
