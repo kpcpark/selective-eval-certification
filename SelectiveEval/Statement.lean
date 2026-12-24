@@ -19,10 +19,14 @@ This proof-free specification module isolates every mathematical definition,
 explicit interactive protocol, concrete rational/finite-field witness, and
 headline theorem statement for:
 
-- **Main Theorem 1:** Clamped-potential banded dsIPPs adapting Couteau–Melissaris–Paris
-  (`arXiv:2609.32007v2`, Fig. 6) to close $2\kappa^\star < g \le 2\kappa$ within our finite
-  exact-real-message black-box model (bounding retained-emission count $m_{\mathrm{eff}}$,
-  raw-draw count $M$ scaling as $1/(1-\beta)$, round count, and $q$-leaf score-query locality),
+- **Main Theorem 1:** Clamped-potential interactive protocols adapting Couteau–Melissaris–Paris's
+  (`arXiv:2609.32007v2`, Fig. 6) balanced-tree skeleton with correctness, explicit
+  sample/round/query counts, and $q$-leaf score-query locality guarantees on
+  $2\kappa^\star < g \le 2\kappa$ (Regime 1) and $0 < \beta < 1 - 2\rho$ (Regime 2) within our
+  finite exact-real-message black-box model (bounding retained-emission count $m_{\mathrm{eff}}$,
+  raw-draw count $M$ scaling as $1/(1-\beta)$, explicit rounded leaf-query bound $q$, round count,
+  and $q$-leaf score-query locality; verifier runtime, message bit-cost, and doubly-sublinear
+  efficiency criteria are not formalized),
   3-regime selective interactive boundaries separating strict ($g < \mathrm{diam}_{\mathrm{sel}},
   \varepsilon_f < 1$) from closed ($g \le \mathrm{diam}_{\mathrm{sel}}, \varepsilon_f \le 1$)
   impossibility, and finite-Pinsker sample lower bound with explicit
@@ -529,13 +533,18 @@ def f2Vec3OfNat (k : ℕ) : F2Vec 3
 
 /-! ### 6. Headline Theorem Specifications (`MainTheorem1Spec`–`MainTheorem4Spec`) -/
 
-/-- **Main Theorem 1:** Clamped-potential banded dsIPP adapting A2 Fig. 6 to close
-$2\kappa^\star < g \le 2\kappa$ in the finite exact-real-message black-box model (bounding
-retained-emission count $m_{\mathrm{eff}}$, raw-draw count $M$ scaling as $1/(1-\beta)$, round
-count, and $q$-leaf score-query locality), 3-regime selective interactive boundaries separating
-strict ($g < \mathrm{diam}_{\mathrm{sel}}, \varepsilon_f < 1$; interior $g = \mathrm{diam}_{\mathrm{sel}}$
-undecided and $\varepsilon_f = 1$ vacuous) from closed ($g \le \mathrm{diam}_{\mathrm{sel}}, \varepsilon_f \le 1$)
-impossibility, and finite-Pinsker sample lower bound with explicit coefficient
+/-- **Main Theorem 1:** Clamped-potential interactive protocol adapting A2 Fig. 6's balanced-tree
+skeleton with correctness, explicit sample/round/query counts, and $q$-leaf score-query locality
+guarantees on $2\kappa^\star < g \le 2\kappa$ (Regime 1, $\beta = 0$) and $0 < \beta < 1 - 2\rho$
+(Regime 2) in the finite exact-real-message black-box model (bounding retained-emission count
+$m_{\mathrm{eff}}$, raw-draw count $M$ scaling as $1/(1-\beta)$, explicit rounded leaf-query bound
+$q$, round count, and $q$-leaf score-query locality; verifier runtime, message bit-cost, and any
+doubly-sublinear efficiency criterion—note $q$ can remain a positive fraction of $m_{\mathrm{eff}}$
+for fixed $\rho > 0, \gamma < 1/2$ as $\eta^\star_{\mathrm{sel}} \to 0$—are not formalized),
+3-regime selective interactive boundaries separating strict ($g < \mathrm{diam}_{\mathrm{sel}},
+\varepsilon_f < 1$; interior $g = \mathrm{diam}_{\mathrm{sel}}$ undecided and $\varepsilon_f = 1$
+vacuous) from closed ($g \le \mathrm{diam}_{\mathrm{sel}}, \varepsilon_f \le 1$) impossibility,
+and finite-Pinsker sample lower bound with explicit coefficient
 $\propto (1 - 2\rho/(1-\beta))(1 - 2\gamma)^2(1 - 2\delta)^2 / ((1-\beta)(\eta^\star_{\mathrm{sel}})^2)$
 under interior conditions. -/
 def MainTheorem1Spec : Prop :=

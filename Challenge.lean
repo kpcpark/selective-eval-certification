@@ -466,13 +466,18 @@ def f2Vec3OfNat (k : ℕ) : F2Vec 3
 
 /-! ### 6. Headline Theorem Specifications (`MainTheorem1Spec`–`MainTheorem4Spec`) -/
 
-/-- **Main Theorem 1:** Clamped-potential banded dsIPP adapting A2 Fig. 6 to close
-$2\kappa^\star < g \le 2\kappa$ in the finite exact-real-message black-box model (bounding
-retained-emission count $m_{\mathrm{eff}}$, raw-draw count $M$ scaling as $1/(1-\beta)$, round
-count, and $q$-leaf score-query locality), 3-regime selective interactive boundaries separating
-strict ($g < \mathrm{diam}_{\mathrm{sel}}, \varepsilon_f < 1$; interior $g = \mathrm{diam}_{\mathrm{sel}}$
-undecided and $\varepsilon_f = 1$ vacuous) from closed ($g \le \mathrm{diam}_{\mathrm{sel}}, \varepsilon_f \le 1$)
-impossibility, and finite-Pinsker sample lower bound with explicit coefficient
+/-- **Main Theorem 1:** Clamped-potential interactive protocol adapting A2 Fig. 6's balanced-tree
+skeleton with correctness, explicit sample/round/query counts, and $q$-leaf score-query locality
+guarantees on $2\kappa^\star < g \le 2\kappa$ (Regime 1, $\beta = 0$) and $0 < \beta < 1 - 2\rho$
+(Regime 2) in the finite exact-real-message black-box model (bounding retained-emission count
+$m_{\mathrm{eff}}$, raw-draw count $M$ scaling as $1/(1-\beta)$, explicit rounded leaf-query bound
+$q$, round count, and $q$-leaf score-query locality; verifier runtime, message bit-cost, and any
+doubly-sublinear efficiency criterion—note $q$ can remain a positive fraction of $m_{\mathrm{eff}}$
+for fixed $\rho > 0, \gamma < 1/2$ as $\eta^\star_{\mathrm{sel}} \to 0$—are not formalized),
+3-regime selective interactive boundaries separating strict ($g < \mathrm{diam}_{\mathrm{sel}},
+\varepsilon_f < 1$; interior $g = \mathrm{diam}_{\mathrm{sel}}$ undecided and $\varepsilon_f = 1$
+vacuous) from closed ($g \le \mathrm{diam}_{\mathrm{sel}}, \varepsilon_f \le 1$) impossibility,
+and finite-Pinsker sample lower bound with explicit coefficient
 $\propto (1 - 2\rho/(1-\beta))(1 - 2\gamma)^2(1 - 2\delta)^2 / ((1-\beta)(\eta^\star_{\mathrm{sel}})^2)$
 under interior conditions. -/
 def MainTheorem1Spec : Prop :=
@@ -786,11 +791,13 @@ def MainTheorem4Spec : Prop :=
 
 /-! ### 7. Target Headline Theorems (`comparator.json` `theorem_names`) -/
 
-/-- **Main Theorem 1:** Clamped-potential banded dsIPP adapting A2 Fig. 6 to close
-`2κ★ < g ≤ 2κ` in the finite exact-real-message model (retained-emission count `m_eff`,
-raw-draw count `M` scaling as `1/(1-β)`, round count, `q`-leaf locality), 3-regime selective
-boundaries (strict vs. closed separated), and finite-Pinsker sample lower bound with explicit
-`(1 - 2ρ/(1-β))(1 - 2γ)^2(1 - 2δ)^2` prefactor under interior conditions. -/
+/-- **Main Theorem 1:** Clamped-potential interactive protocol adapting A2 Fig. 6's balanced-tree
+skeleton with correctness, explicit sample/round/query counts (`m_eff`, `M` scaling as `1/(1-β)`,
+rounded leaf-query bound `q`, round count), and `q`-leaf score-query locality on
+`2κ★ < g ≤ 2κ` (Regime 1) and `0 < β < 1 - 2ρ` (Regime 2) in the finite exact-real-message model
+(verifier runtime, message bit-cost, and doubly-sublinear efficiency criteria are not formalized),
+3-regime selective boundaries (strict vs. closed separated), and finite-Pinsker sample lower bound
+with explicit `(1 - 2ρ/(1-β))(1 - 2γ)^2(1 - 2δ)^2` prefactor under interior conditions. -/
 theorem mainTheorem1Spec : MainTheorem1Spec := by
   sorry
 

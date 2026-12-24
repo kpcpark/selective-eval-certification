@@ -28,9 +28,11 @@ discharging all four top-level `: Prop` specifications exported by
 1. `mainTheorem1Spec : MainTheorem1Spec` — Clamped verifier potential `Ψ_γ` and exact
    `κ★ = ρ + (1 - 2ρ)γ` mean discrepancy; length-proportional balanced binary-tree
    One-Banded-Descent Clamped Martingale Lemma for all `m ≥ 1` (denominator `1 - 2γ`);
-   adapting A2 Fig. 6 in our finite exact-real-message model (retained-emission count `m_eff`,
-   raw-draw count `M` scaling as `1/(1-β)`, round count, `q`-leaf locality) to close
-   `2κ★ < g ≤ 2κ` (Regime 1 `β = 0`) and extend across `0 < β < 1 - 2ρ` (Regime 2);
+   adapting A2 Fig. 6's balanced-tree skeleton in our finite exact-real-message model
+   (retained-emission count `m_eff`, raw-draw count `M` scaling as `1/(1-β)`, explicit rounded
+   leaf-query bound `q`, round count, `q`-leaf locality; doubly-sublinear efficiency criteria,
+   runtime, and message bit-cost are not formalized) to establish correctness and query locality
+   on `2κ★ < g ≤ 2κ` (Regime 1 `β = 0`) and across `0 < β < 1 - 2ρ` (Regime 2);
    Regime 3 impossibility separating strict (`g < diam_sel, ε_f < 1`) from closed
    (`g ≤ diam_sel, ε_f ≤ 1`) soundness; and finite-Pinsker sample lower bound with explicit
    `(1 - 2ρ/(1-β))(1 - 2γ)^2(1 - 2δ)^2` prefactor under interior conditions.
@@ -65,11 +67,13 @@ namespace SelectiveEval
 
 @[expose] public section
 
-/-- **Main Theorem 1:** Clamped-potential banded dsIPP adapting A2 Fig. 6 to close
-`2κ★ < g ≤ 2κ` in the finite exact-real-message model (retained-emission count `m_eff`,
-raw-draw count `M` scaling as `1/(1-β)`, round count, `q`-leaf locality), 3-regime selective
-boundaries (strict vs. closed separated), and finite-Pinsker sample lower bound with explicit
-`(1 - 2ρ/(1-β))(1 - 2γ)^2(1 - 2δ)^2` prefactor under interior conditions. -/
+/-- **Main Theorem 1:** Clamped-potential interactive protocol adapting A2 Fig. 6's balanced-tree
+skeleton with correctness, explicit sample/round/query counts (`m_eff`, `M` scaling as `1/(1-β)`,
+rounded leaf-query bound `q`, round count), and `q`-leaf score-query locality on
+`2κ★ < g ≤ 2κ` (Regime 1) and `0 < β < 1 - 2ρ` (Regime 2) in the finite exact-real-message model
+(verifier runtime, message bit-cost, and doubly-sublinear efficiency criteria are not formalized),
+3-regime selective boundaries (strict vs. closed separated), and finite-Pinsker sample lower bound
+with explicit `(1 - 2ρ/(1-β))(1 - 2γ)^2(1 - 2δ)^2` prefactor under interior conditions. -/
 theorem mainTheorem1Spec : MainTheorem1Spec :=
   mainTheorem1_proved
 
